@@ -1,0 +1,75 @@
+SRM OPERATIONS
+Siahaan Rent Car Medan — Demo Live Server
+============================================================
+
+CARA MENJALANKAN (WINDOWS / VS CODE)
+1. Ekstrak SRM_Operations_Live_Server.zip.
+2. Buka Visual Studio Code.
+3. Klik File > Open Folder, pilih folder SRM_Operations_Live_Server.
+4. Pasang ekstensi Live Server (jika belum ada).
+5. Klik kanan index.html > Open with Live Server, atau klik Go Live.
+6. Browser akan membuka dashboard. Jika halaman login demo muncul:
+   Username : admin
+   Password : srm-demo
+   Ini hanya akun demo (tidak memberi keamanan server).
+
+Tidak perlu npm install, Node.js, PHP, MySQL, atau koneksi ke hosting
+untuk menjalankan versi demo. Pertahankan folder/file tetap bersama.
+
+FITUR
+- Dashboard ringkasan, status mobil jalan dan finish.
+- Tambah/edit/hapus perjalanan dan tandai finish.
+- Invoice customer: nomor otomatis, item, diskon, pajak, pembayaran,
+  pratinjau, cetak/simpan PDF mengikuti fungsi pada project asal.
+- Invoice RTR manual dan rekap tagihan mitra.
+- Kas masuk/keluar, rekening transaksi, modal, dan estimasi laba.
+- Armada sendiri, pencatatan tagihan/cicilan dan status pembayaran.
+- Laporan, master data turunan, dan identitas usaha.
+- Backup dan restore JSON dari menu Pengaturan.
+
+DATA DAN PENYIMPANAN
+Data contoh tersedia ketika pertama kali dibuka. Seluruh perubahan
+disimpan menggunakan localStorage pada browser untuk origin yang sama
+(misalnya http://127.0.0.1:5500). Menggunakan localhost alih-alih
+127.0.0.1, port lain, browser lain, atau mode privat dapat menampilkan
+data berbeda. Data tidak otomatis tersimpan ke file source.
+Unduh backup JSON melalui Pengaturan sebelum membersihkan riwayat/data
+browser. Untuk mulai dengan data kosong, gunakan Pengaturan >
+Mulai dari data kosong. Untuk mencoba lagi data simulasi, pilih
+Pulihkan data contoh. Kedua tindakan akan menimpa data lokal.
+Impor backup juga akan menimpa data lokal setelah konfirmasi.
+
+STRUKTUR FILE
+index.html        : tampilan utama dan sidebar SRM
+styles.css        : tema dashboard responsif
+app.js            : navigasi, formulir, laporan dan invoice
+finance-core.js   : perhitungan finansial / laporan
+seed-data.js      : contoh data simulasi (tanggal disesuaikan saat seed)
+local-db.js       : lapisan CRUD dan penyimpanan localStorage
+logo.svg         : logo sementara SRM
+UJI-SISTEM.cjs    : uji logika opsional memakai Node.js
+
+BATASAN PENTING
+- Ini versi demo lokal, bukan sistem produksi multi-user.
+- Tidak ada login aman di server; password demo diketahui semua orang.
+- Jangan gunakan untuk data pelanggan atau rekening yang sensitif.
+- Tidak ada sinkronisasi otomatis Google Calendar. Tautan kalender
+  manual dapat dibuka dari perjalanan jika tersedia; pengguna sendiri
+  yang memutuskan untuk menambah acara.
+- Tidak memuat tanda tangan, cap digital, konfigurasi database,
+  nomor rekening bisnis asal atau token asli.
+- Tidak mengubah website/hosting asli. Untuk penggunaan produksi,
+  pakai backend PHP/MySQL atau Node.js yang diamankan, dengan login
+  server, backup dan hak akses sesuai kebutuhan, bukan Live Server.
+- Uji otomatis memeriksa CRUD, perhitungan invoice, login demo,
+  backup/restore serta keluaran HTML 12 menu melalui DOM simulasi.
+  Uji browser visual dan alur cetak/PDF langsung belum dilakukan.
+
+PEMECAHAN MASALAH
+- Pastikan membuka index.html dari folder yang telah diekstrak.
+- Jika UI tidak berubah sesudah update, coba Ctrl+F5 pada browser.
+- Jika penyimpanan atau sesi tidak dapat dibuka, periksa izin data situs
+  browser untuk alamat Live Server. Hindari mode privat.
+- Jika data lokal korup dan UI tidak bisa dibuka, backup data jika
+  memungkinkan sebelum mereset data situs untuk alamat demo ini.
+  Menghapus data situs menghapus data demo setempat.

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10283a">
+  <meta name="description" content="Dashboard operasional rental mobil SRM">
+  <title>SRM Operations — Rental Management</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css?v=3.4.14">
+  <style>/* Emergency layout only if the main stylesheet is unavailable. External CSS overrides these base rules. */
+    .intro-logo,.login-brand img,.brand-mark img{max-width:60px;max-height:60px;object-fit:contain}
+    .intro-car-svg,.intro-aurora{max-width:100%;height:auto}
+  </style>
+<style>.brand-mark img{object-fit:contain!important}.admin-profile img{display:none!important}.admin-profile:before{content:"SRM";width:37px;height:37px;border-radius:11px;display:grid;place-items:center;color:white;background:#0e807a;font-weight:800}.topbar-right:before{content:"DEMO LOKAL";font-size:10px;letter-spacing:1px;font-weight:800;color:#0e807a;background:#e6f6f2;padding:6px 9px;border-radius:8px} .sidebar-copy{font-size:9px!important;}</style></head>
+<body>
+  <!-- SRM Operations — demo lokal. -->
+  
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-art">
+      <div class="login-art-top"><span class="live-dot"></span> RENTAL OPERATIONS / CONTROL CENTER</div>
+      <div class="login-art-copy">
+        <div class="eyebrow">SRM • MEDAN</div>
+        <h1>Setiap perjalanan,<br><em>terkendali.</em></h1>
+        <p>Mobil jalan, mobil finish, invoice, dan arus kas dalam satu ruang kerja yang rapi.</p>
+        <div class="login-metrics">
+          <div><span class="metric-symbol">↗</span><b>Operasional</b><small>Terpantau real-time</small></div>
+          <div><span class="metric-symbol">◈</span><b>Administrasi</b><small>Data terorganisir</small></div>
+        </div>
+      </div>
+      <div class="art-bottom">BUILT FOR BETTER JOURNEYS <span>✦</span> SIAHAAN RENT CAR</div>
+    </div>
+    <div class="login-panel">
+      <div class="login-brand"><img src="logo.svg" alt="SRM Siahaan Rent Car Medan"><div><strong>SRM<span>•</span></strong><small>OPERATIONS</small></div></div>
+      <div class="login-welcome">
+        <div class="eyebrow">DEMO SRM OPERATIONS</div>
+        <h2>Masuk ke ruang<br>operasional Anda.</h2>
+        <p>Gunakan admin / srm-demo untuk mencoba aplikasi. Login hanya simulasi.</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label>Username <span>ADMIN ACCOUNT</span><input name="username" autocomplete="username" placeholder="Masukkan username" required autofocus></label>
+        <label>Password <span>DEMO ACCESS</span><div class="password-wrap"><input name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required><button class="password-toggle" type="button" aria-label="Tampilkan password">◉</button></div></label>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <button class="btn btn-primary login-submit" type="submit"><span>Masuk ke dashboard</span><b>↗</b></button>
+      </form>
+      <div class="login-foot"><span class="secure-icon">◈</span> Mode demo • Bukan autentikasi server <span>© SRM</span></div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar">
+      <button id="sidebarClose" class="sidebar-close" type="button" aria-label="Tutup menu">×</button>
+      <div class="sidebar-brand">
+        <div class="brand-mark"><img src="logo.svg" alt="Logo SRM"></div>
+        <div class="brand-copy"><strong>SRM<span>•</span></strong><b>Operations</b><small>RENTAL MANAGEMENT</small></div>
+      </div>
+      <div class="side-caption">MENU OPERASIONAL</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button data-page="dashboard" class="nav-link active"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+        <button data-page="trips" class="nav-link"><span class="nav-icon">🚘</span><span>Mobil Jalan</span></button>
+        <button data-page="finish" class="nav-link"><span class="nav-icon">✓</span><span>Mobil Finish</span></button>
+        <button data-page="fleet" class="nav-link"><span class="nav-icon">▣</span><span>Armada &amp; Cicilan</span></button>
+        <button data-page="rtr" class="nav-link"><span class="nav-icon">▤</span><span>Invoice RTR</span></button>
+        <button data-page="invoices" class="nav-link"><span class="nav-icon">▤</span><span>Invoice</span></button>
+        <button data-page="cashIn" class="nav-link"><span class="nav-icon">↓</span><span>Kas Masuk</span></button>
+        <button data-page="cashOut" class="nav-link"><span class="nav-icon">↑</span><span>Kas Keluar</span></button>
+        <button data-page="finance" class="nav-link"><span class="nav-icon">▣</span><span>Keuangan &amp; Modal</span></button>
+        <button data-page="reports" class="nav-link"><span class="nav-icon">▥</span><span>Laporan</span></button>
+        <button data-page="master" class="nav-link"><span class="nav-icon">▤</span><span>Master Data</span></button>
+        <button data-page="settings" class="nav-link"><span class="nav-icon">⚙</span><span>Pengaturan</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-pulse"></span><div><b>Sistem aktif</b><small>Penyimpanan browser · demo lokal</small></div></div>
+        <div class="sidebar-copy">SRM RENT CAR OPERATIONS<br>DEMO • MEDAN<br><span class="sidebar-online-dot">●</span> Lokal</div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenuBtn" class="mobile-menu" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="top-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Cari pelanggan, plat nomor, atau nomor invoice…" aria-label="Cari data"><kbd>Ctrl /</kbd></div>
+        <span id="breadcrumbCurrent" class="hidden" aria-hidden="true">Dashboard</span>
+        <div class="topbar-right">
+          <button id="notificationBtn" class="notification-btn" type="button" aria-label="Notifikasi" title="Notifikasi">♟<i></i></button>
+          <div class="admin-profile">
+            <img src="logo.svg" alt="Foto administrator" class="admin-avatar">
+            <div class="admin-profile-info"><strong id="sidebarUsername">Administrator</strong><span>Administrator</span></div>
+            <button id="logoutBtn" class="logout-btn" title="Keluar" aria-label="Keluar">⌄</button>
+          </div>
+          <span id="todayLabel" class="hidden">Hari ini</span>
+        </div>
+      </header>
+      <div class="page-wrap">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="pageEyebrow">DASHBOARD OPERASIONAL</div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Pantau semua aktivitas rental mobil dalam satu sistem.</p></div>
+          <div id="topActions" class="page-actions"></div>
+        </div>
+        <div id="pageContent" class="page-content"></div>
+        <footer class="page-footer"><span>SRM OPERATIONS <b>•</b> RENTAL MANAGEMENT</span><span>Dirancang untuk perjalanan yang lebih terkendali <b>↗</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script>
+    (() => {
+      const intro = document.getElementById("introAnimation");
+      if (!intro) return;
+      let dismissed = false;
+      const dismissIntro = () => {
+        if (dismissed) return;
+        dismissed = true;
+        intro.classList.add("is-skipped");
+        window.setTimeout(() => { intro.remove(); document.body.classList.add("intro-finished"); }, 400);
+      };
+      intro.querySelector("[data-skip-intro]")?.addEventListener("click", dismissIntro);
+      window.addEventListener("keydown", event => {
+        if (event.key === "Escape") dismissIntro();
+      });
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) dismissIntro();
+      else window.setTimeout(dismissIntro, 4000);
+    })();
+  </script>
+  <script src="finance-core.js?v=3.4.14" defer></script>
+  <script src="seed-data.js" defer></script>
+  <script src="local-db.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
